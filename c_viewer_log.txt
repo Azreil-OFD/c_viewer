@@ -1,3 +1,0 @@
-[c_viewer] Found 1 video(s)
-[c_viewer] Screen: 1280x720
-[c_viewer] QR loaded: 256x256
