@@ -2,6 +2,7 @@
 
 #include <SDL2/SDL.h>
 #include <mpv/client.h>
+#include <mpv/stream_cb.h>
 
 #include <cstdint>
 #include <string>
