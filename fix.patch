@@ -1,0 +1,33 @@
+--- main.cpp
++++ main.cpp
+@@ -165,19 +165,16 @@
+ 
+     while (running) {
+         SDL_Event ev;
+-        // Wait for events (blocks until wakeup or input)
+-        SDL_WaitEventTimeout(&ev, 16); // ~60fps timeout
+-
+-        do {
+-            if (ev.type == SDL_QUIT) { running = false; break; }
+-            if (ev.type == SDL_KEYDOWN) {
+-                if (ev.key.keysym.sym == SDLK_q ||
+-                    ev.key.keysym.sym == SDLK_ESCAPE) {
+-                    running = false; break;
++        if (SDL_WaitEventTimeout(&ev, 16)) {
++            do {
++                if (ev.type == SDL_QUIT) { running = false; break; }
++                if (ev.type == SDL_KEYDOWN) {
++                    if (ev.key.keysym.sym == SDLK_q || ev.key.keysym.sym == SDLK_ESCAPE) {
++                        running = false; break;
++                    }
+                 }
+-            }
+-            if (ev.type == wakeup_event) {
+-                needs_render = true;
+-            }
+-        } while (SDL_PollEvent(&ev));
++                if (ev.type == wakeup_event) { needs_render = true; }
++            } while (SDL_PollEvent(&ev));
++        }
+ 
+         if (!running) break;
